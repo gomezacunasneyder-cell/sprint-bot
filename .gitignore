@@ -1,0 +1,12 @@
+# Compilados de Maven
+target/
+out/
+
+# Archivos de IntelliJ
+.idea/
+src/.idea/
+*.iml
+
+# Respaldos y pruebas locales
+pom.xml.bak
+TaskFlow-Insomnia-*.json
