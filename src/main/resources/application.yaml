@@ -1,0 +1,46 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: TaskFlow API
+
+  # Conexión a Base de Datos Relacional MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3306/taskflowdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 12345678
+
+  # Configuración JPA para MySQL
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Configuración de Swagger UI y OpenAPI 3
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+taskflow:
+  environment: Desarrollo Local (MySQL)
+  max-tasks: 100
+  # Sesión 5.1 - 2.2: Parámetros personalizados de Seguridad JWT
+  # HS256 exige una clave de mínimo 32 caracteres (256 bits); esta tiene 33
+  security:
+    jwt:
+      secret: mi-clave-secreta-de-taskflow-2026
+      expiration-ms: 28800000 # 8 horas
+    # Sesión 5.2 - Paso 1: orígenes (protocolo + dominio + puerto) a los que la API les permite CORS.
+    # Se escriben separados por coma porque @Value no sabe leer listas YAML con guiones ("- ...").
+    cors:
+      allowed-origins: "http://localhost:3000,http://localhost:5173"
