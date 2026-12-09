@@ -77,8 +77,10 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        // Solo estos orígenes reciben Access-Control-Allow-Origin (Consigna 3: cualquier otro queda bloqueado)
-        configuration.setAllowedOrigins(allowedOrigins);
+        // Solo estos orígenes reciben Access-Control-Allow-Origin (Consigna 3: cualquier otro queda bloqueado).
+        // Sesión 6.1: se usa setAllowedOriginPatterns para aceptar comodines como "https://*.render.com"
+        // (setAllowedOrigins solo acepta orígenes exactos y no se puede combinar "*" con allowCredentials).
+        configuration.setAllowedOriginPatterns(allowedOrigins);
         // Métodos HTTP permitidos desde otro origen (OPTIONS es el de la petición preflight)
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         // Cabeceras que el frontend puede enviar

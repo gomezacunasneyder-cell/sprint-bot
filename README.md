@@ -35,3 +35,10 @@ API REST de gestión de tareas desarrollada en el curso de Spring Boot.
 
 ## CORS
 Orígenes permitidos: `http://localhost:3000` y `http://localhost:5173` (configurables en `application.yaml`).
+
+## Despliegue en la nube (Sesión 6.1)
+- **Base de datos:** MySQL gratuito en Aiven Cloud (conexión SSL).
+- **Contenedor:** `Dockerfile` multi-etapa (Maven → JRE 17, `-Xmx384m` para el plan de 512 MB).
+- **Hosting:** Render (Web Service, runtime Docker, plan Free).
+- **Perfil:** `application-prod.yaml`, activado con `SPRING_PROFILES_ACTIVE=prod`.
+- **Variables de entorno en Render:** `SPRING_PROFILES_ACTIVE`, `SPRING_DB_URL`, `SPRING_DB_USER`, `SPRING_DB_PASSWORD`.

@@ -1,0 +1,31 @@
+# Sesión 6.1 - Paso 2: perfil de producción (se activa con SPRING_PROFILES_ACTIVE=prod en Render).
+# Ningún dato sensible va escrito aquí: todo llega por variables de entorno.
+server:
+  port: ${PORT:8081}
+  # Render atiende HTTPS y reenvía la petición a la app por HTTP. Con esto Spring (y Swagger)
+  # respetan las cabeceras X-Forwarded-* y generan las URLs con https:// (si no, Swagger falla por "mixed content").
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: TaskFlow API
+
+  datasource:
+    url: ${SPRING_DB_URL}
+    username: ${SPRING_DB_USER}
+    # La guía no la trae, pero Aiven exige contraseña: sin esta línea se usaría la del perfil local (12345678)
+    password: ${SPRING_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+taskflow:
+  security:
+    cors:
+      # La guía los escribe como lista YAML ("- ..."), pero SecurityConfig los lee con @Value,
+      # que no sabe leer listas YAML; por eso van separados por coma (igual que en application.yaml).
+      allowed-origins: "https://*.render.com,http://localhost:3000"
