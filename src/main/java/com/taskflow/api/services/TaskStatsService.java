@@ -12,14 +12,14 @@ import java.util.List;
 @Service
 public class TaskStatsService {
     private final TaskService taskService;
-    private final String enviroment;
+    private final String environment;
 
     public TaskStatsService(
             TaskService taskService,
-        @Value("${taskflow.enviroment:Desconocido}") String enviroment)
+        @Value("${taskflow.environment:Desconocido}") String environment)
     {
         this.taskService = taskService;
-        this.enviroment = enviroment;
+        this.environment = environment;
     }
 
     public TaskStatsResponse calculateStats(){
@@ -28,6 +28,6 @@ public class TaskStatsService {
         int total = tasks.size();
         int completed = (int) tasks.stream().filter(TaskResponseDTO::completed).count();
         int pending = total - completed;
-        return new TaskStatsResponse(total,completed,pending,this.enviroment);
+        return new TaskStatsResponse(total,completed,pending, this.environment);
     }
 }
