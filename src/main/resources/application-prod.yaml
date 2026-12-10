@@ -24,6 +24,8 @@ spring:
     show-sql: false
 
 taskflow:
+  # Sobrescribe el valor de application.yaml para que /api/v1/stats muestre el entorno real.
+  environment: "Producción (Render + Aiven MySQL)"
   security:
     cors:
       # La guía los escribe como lista YAML ("- ..."), pero SecurityConfig los lee con @Value,
