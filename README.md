@@ -2,6 +2,8 @@
 
 API REST de gestión de tareas desarrollada en el curso de Spring Boot.
 
+**🚀 Despliegue en producción:** https://taskflow-api-prod-v2x3.onrender.com/swagger-ui.html
+
 ## Tecnologías
 - Java 17 y Spring Boot 4.2 (Maven)
 - Spring Data JPA con MySQL (contenedor Docker `mysql-db`)
@@ -37,8 +39,18 @@ API REST de gestión de tareas desarrollada en el curso de Spring Boot.
 Orígenes permitidos: `http://localhost:3000` y `http://localhost:5173` (configurables en `application.yaml`).
 
 ## Despliegue en la nube (Sesión 6.1)
-- **Base de datos:** MySQL gratuito en Aiven Cloud (conexión SSL).
+- **URL pública (Swagger UI):** https://taskflow-api-prod-v2x3.onrender.com/swagger-ui.html
+- **URL base de la API:** https://taskflow-api-prod-v2x3.onrender.com
+- **Base de datos:** MySQL en Aiven Cloud (conexión SSL).
 - **Contenedor:** `Dockerfile` multi-etapa (Maven → JRE 17, `-Xmx384m` para el plan de 512 MB).
 - **Hosting:** Render (Web Service, runtime Docker, plan Free).
 - **Perfil:** `application-prod.yaml`, activado con `SPRING_PROFILES_ACTIVE=prod`.
 - **Variables de entorno en Render:** `SPRING_PROFILES_ACTIVE`, `SPRING_DB_URL`, `SPRING_DB_USER`, `SPRING_DB_PASSWORD`.
+
+### Cómo probar el despliegue
+1. Abrir la URL de Swagger UI.
+2. `POST /api/v1/auth/register` para crear usuarios (`role`: ADMIN, DEV o USER; por defecto USER).
+3. `POST /api/v1/auth/login` → copiar el `token` → botón **Authorize**.
+4. Tareas (`/api/v1/tasks`) y categorías (`/api/v1/categories`): solo ADMIN y DEV; un USER recibe **403**.
+
+> Plan gratuito de Render: tras 15 minutos sin tráfico el servicio se duerme y la primera petición tarda ~50 s.
